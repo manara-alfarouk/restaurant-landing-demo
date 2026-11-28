@@ -217,11 +217,17 @@
     section{padding:60px 0}
     .hero{padding:56px 0 64px}
   }
+
+  /* demo marker */
+  .demo-strip{background:linear-gradient(135deg,var(--gold-soft),var(--gold));color:#221806;text-align:center;font-size:13px;font-weight:800;padding:7px 12px}
+  .demo-toast{position:fixed;left:0;right:0;bottom:24px;margin:0 auto;max-width:420px;background:#221806;color:#f6efe4;border:1px solid var(--gold);border-radius:14px;padding:14px 18px;text-align:center;font-weight:700;z-index:9999;opacity:0;transform:translateY(12px);transition:.25s;pointer-events:none}
+  .demo-toast.show{opacity:1;transform:translateY(0)}
 </style>
 </head>
 <body>
 
 <header>
+  <div class="demo-strip">نموذج تجريبي (Demo) — صفحة عرض أعمال، مش مطعم حقيقي. الأرقام والأزرار مش شغالة.</div>
   <div class="wrap nav">
     <a class="brand" href="#top">
       <span class="mark">🌴</span>
@@ -236,8 +242,8 @@
       </ul>
     </nav>
     <div class="nav-cta">
-      <a class="btn btn-ghost" href="tel:+201000000000">📞 اتصل بينا</a>
-      <a class="btn btn-wa" href="https://wa.me/201000000000?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8" target="_blank" rel="noopener">اطلب على واتساب</a>
+      <a class="btn btn-ghost" href="#demo" data-demo>📞 اتصل بينا</a>
+      <a class="btn btn-wa" href="#demo" data-demo target="_blank" rel="noopener">اطلب على واتساب</a>
       <button class="burger" id="burger" aria-label="القائمة">☰</button>
     </div>
   </div>
@@ -253,7 +259,7 @@
         <h1>أكل بيتي على أصوله،<br><span>ومشاوي على الفحم</span></h1>
         <p class="lead">من مطبخنا على بابك في أقل من ٤٥ دقيقة. كباب وكفتة وفراخ مشوية، ومعاهم طواجن وأرز معمر على الطريقة المصرية الأصلية.</p>
         <div class="hero-actions">
-          <a class="btn btn-gold" href="https://wa.me/201000000000?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D9%86%20%D9%85%D8%B7%D8%B9%D9%85%20%D8%A7%D9%84%D9%86%D8%AE%D9%8A%D9%84" target="_blank" rel="noopener">اطلب دلوقتي</a>
+          <a class="btn btn-gold" href="#demo" data-demo target="_blank" rel="noopener">اطلب دلوقتي</a>
           <a class="btn btn-ghost" href="#menu">شوف المنيو</a>
         </div>
         <div class="hero-stats">
@@ -357,8 +363,8 @@
       <div class="panel reveal" id="contact">
         <h3>📍 مكانا وتواصلنا</h3>
         <div class="contact-item"><span class="ic">📍</span><div><small>العنوان</small><b>شارع النخيل، بجوار مسجد الرحمة، الحي السابع</b></div></div>
-        <div class="contact-item"><span class="ic">📞</span><div><small>تليفون</small><b><a href="tel:+201000000000" dir="ltr">+20 100 000 0000</a></b></div></div>
-        <div class="contact-item"><span class="ic">💬</span><div><small>واتساب</small><b><a href="https://wa.me/201000000000" target="_blank" rel="noopener">اضغط وابعت أوردرك</a></b></div></div>
+        <div class="contact-item"><span class="ic">📞</span><div><small>تليفون</small><b><a href="#demo" data-demo dir="ltr">غير متاح في النموذج</a></b></div></div>
+        <div class="contact-item"><span class="ic">💬</span><div><small>واتساب</small><b><a href="#demo" data-demo target="_blank" rel="noopener">اضغط وابعت أوردرك</a></b></div></div>
         <div class="contact-item"><span class="ic">🗺️</span><div><small>الخريطة</small><b><a href="https://maps.google.com/?q=restaurant" target="_blank" rel="noopener">افتح الموقع على جوجل ماب</a></b></div></div>
       </div>
     </div>
@@ -369,10 +375,12 @@
     <div class="wrap">
       <h2>جعان؟ ابعتلنا رسالة واحدة والباقي علينا</h2>
       <p>بنرد على واتساب من ١٢ الظهر لحد ٢ بالليل.</p>
-      <a class="btn btn-wa" href="https://wa.me/201000000000?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8" target="_blank" rel="noopener">💬 اطلب على واتساب</a>
+      <a class="btn btn-wa" href="#demo" data-demo target="_blank" rel="noopener">💬 اطلب على واتساب</a>
     </div>
   </div>
 </main>
+
+<div class="demo-toast" id="demoToast">دي صفحة نموذج تجريبي (Demo) — الأرقام وأزرار الواتساب مش شغالة.</div>
 
 <footer>
   <div class="wrap">
@@ -384,9 +392,21 @@
   </div>
 </footer>
 
-<a class="fab" href="https://wa.me/201000000000" target="_blank" rel="noopener" aria-label="واتساب">💬</a>
+<a class="fab" href="#demo" data-demo target="_blank" rel="noopener" aria-label="واتساب">💬</a>
 
 <script>
+  // demo guard: no real dialing from this sample page
+  const demoToast = document.getElementById('demoToast');
+  let demoToastTimer;
+  document.addEventListener('click', (e) => {
+    const hit = e.target.closest('[data-demo]');
+    if (!hit) return;
+    e.preventDefault();
+    demoToast?.classList.add('show');
+    clearTimeout(demoToastTimer);
+    demoToastTimer = setTimeout(() => demoToast?.classList.remove('show'), 2600);
+  });
+
   // mobile menu
   const burger = document.getElementById('burger');
   const nav = document.getElementById('nav');
